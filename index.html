@@ -1370,19 +1370,33 @@
       const modalTitle = document.getElementById("modalTitle");
       const modalDesc = document.getElementById("modalDesc");
 
+      function openProject(card) {
+        modalCat.textContent = card.dataset.catLabel;
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modalMedia.replaceChildren();
+        const image = document.createElement("img");
+        image.src = card.dataset.img;
+        image.alt = card.dataset.title;
+        modalMedia.appendChild(image);
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        modalClose.focus();
+      }
       projectCards.forEach((card) => {
-        card.addEventListener("click", () => {
-          modalCat.textContent = card.dataset.catLabel;
-          modalTitle.textContent = card.dataset.title;
-          modalDesc.textContent = card.dataset.desc;
-          modalMedia.innerHTML = `<img src="${card.dataset.img}" alt="${card.dataset.title}" onerror="this.remove();" /><span>${card.dataset.img}</span>`;
-          modal.classList.add("open");
+        card.addEventListener("click", () => openProject(card));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openProject(card);
+          }
         });
       });
 
-      modalClose.addEventListener("click", () => modal.classList.remove("open"));
+      function closeModal() { modal.classList.remove("open"); document.body.style.overflow = ""; }
+      modalClose.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("open");
+        if (e.target === modal) closeModal();
       });
 
       document.getElementById("contactForm").addEventListener("submit", (e) => {
@@ -1392,7 +1406,7 @@
         const name = document.getElementById("senderName").value.trim();
         const email = document.getElementById("senderEmail").value.trim();
         const message = document.getElementById("senderMessage").value.trim();
-        const text = `Portfolio enquiry\\nName: ${name}\\nEmail: ${email}\\n\\nMessage: ${message}`;
+        const text = `Portfolio enquiry\nName: ${name}\nEmail: ${email}\n\nMessage: ${message}`;
         window.location.href = "https://wa.me/8801719785847?text=" + encodeURIComponent(text);
       });
     })();
