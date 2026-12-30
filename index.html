@@ -3,907 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b132b" />
+  <meta name="color-scheme" content="dark light" />
   <title>Kawser Ahmed Santo — Executive HR & IT | Graphic Designer</title>
   <meta name="description" content="Personal portfolio of Kawser Ahmed Santo — Executive HR & IT, Senior IT, and Graphic Designer based in Uttara, Dhaka, Bangladesh." />
   <meta property="og:title" content="Kawser Ahmed Santo — Portfolio" />
   <meta property="og:description" content="Corporate HR & IT Operations meets Creative Graphic Design. Based in Uttara, Dhaka, Bangladesh." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://santo-ak47.github.io/santo.github.io/" />
+  <meta property="og:image" content="https://santo-ak47.github.io/santo.github.io/assets/portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="robots" content="index,follow" />
+
   <style>
-    :root {
-      --bg-primary: #f4f7fb;
-      --bg-secondary: #ffffff;
-      --bg-card: #ffffff;
-      --bg-nav: rgba(255, 255, 255, 0.88);
-      --text-primary: #0b132b;
-      --text-secondary: #3e4c63;
-      --text-muted: #64748b;
-      --accent-navy: #0a192f;
-      --accent-royal: #1d4ed8;
-      --accent-electric: #2563eb;
-      --accent-glow: rgba(37, 99, 235, 0.14);
-      --border-color: rgba(15, 23, 42, 0.1);
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 24px 50px rgba(29, 78, 216, 0.14);
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    :root{
+      --bg-primary:#f4f7fb;
+      --bg-secondary:#ffffff;
+      --bg-card:#ffffff;
+      --bg-nav:rgba(255,255,255,.88);
+      --text-primary:#0b132b;
+      --text-secondary:#3e4c63;
+      --text-muted:#64748b;
+      --accent-navy:#0a192f;
+      --accent-royal:#1d4ed8;
+      --accent-electric:#2563eb;
+      --accent-glow:rgba(37,99,235,.14);
+      --border-color:rgba(15,23,42,.1);
+      --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+      --shadow-md:0 12px 30px rgba(15,23,42,.08);
+      --shadow-lg:0 24px 50px rgba(29,78,216,.14);
+      --radius-sm:10px;
+      --radius-md:16px;
+      --radius-lg:24px;
+      --transition:.25s cubic-bezier(.4,0,.2,1);
+    }
+
+    [data-theme="dark"]{
+      --bg-primary:#070b14;
+      --bg-secondary:#0d1424;
+      --bg-card:#111a2e;
+      --bg-nav:rgba(7,11,20,.88);
+      --text-primary:#f8fafc;
+      --text-secondary:#cbd5e1;
+      --text-muted:#94a3b8;
+      --accent-navy:#0f172a;
+      --accent-royal:#3b82f6;
+      --accent-electric:#60a5fa;
+      --accent-glow:rgba(59,130,246,.2);
+      --border-color:rgba(148,163,184,.14);
+      --shadow-sm:0 2px 10px rgba(0,0,0,.25);
+      --shadow-md:0 14px 36px rgba(0,0,0,.35);
+      --shadow-lg:0 24px 60px rgba(37,99,235,.18);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      background-color:var(--bg-primary);
+      color:var(--text-primary);
+      line-height:1.65;
+      overflow-x:hidden;
+      transition:background-color var(--transition), color var(--transition);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+    .skip-link{
+      position:absolute;left:16px;top:-60px;z-index:2000;
+      background:var(--accent-royal);color:#fff;padding:10px 14px;border-radius:10px;
+      transition:top var(--transition);
+    }
+    .skip-link:focus{top:16px}
+    :focus-visible{outline:3px solid var(--accent-electric);outline-offset:3px}
+
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      background:var(--bg-nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border-color);
+    }
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+    .brand{
+      font-size:1.15rem;font-weight:800;letter-spacing:-.02em;
+      display:flex;align-items:center;gap:10px;min-width:0;
+    }
+    .brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-mark{
+      width:40px;height:40px;border-radius:50%;overflow:hidden;display:inline-flex;
+      border:2px solid var(--accent-electric);box-shadow:var(--shadow-sm);flex:0 0 auto;
+    }
+    .brand-mark img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%}
+    nav ul{display:flex;list-style:none;gap:28px;align-items:center}
+    nav a{
+      font-size:.92rem;font-weight:500;color:var(--text-secondary);
+      transition:color var(--transition);
+    }
+    nav a:hover,nav a.active{color:var(--accent-royal)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .icon-btn{
+      width:38px;height:38px;border-radius:10px;border:1px solid var(--border-color);
+      background:var(--bg-card);color:var(--text-primary);display:inline-flex;
+      align-items:center;justify-content:center;cursor:pointer;transition:all var(--transition);
+    }
+    .icon-btn:hover{border-color:var(--accent-royal);color:var(--accent-royal);transform:translateY(-1px)}
+    .menu-toggle{display:none}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 24px;border-radius:10px;font-size:.95rem;font-weight:600;
+      cursor:pointer;border:1px solid transparent;transition:all var(--transition);
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#ffffff;
+      box-shadow:0 8px 20px rgba(29,78,216,.28);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(29,78,216,.38)}
+    .btn-outline{
+      background:transparent;color:var(--text-primary);border-color:var(--border-color);
     }
-
-    [data-theme="dark"] {
-      --bg-primary: #070b14;
-      --bg-secondary: #0d1424;
-      --bg-card: #111a2e;
-      --bg-nav: rgba(7, 11, 20, 0.88);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-navy: #0f172a;
-      --accent-royal: #3b82f6;
-      --accent-electric: #60a5fa;
-      --accent-glow: rgba(59, 130, 246, 0.2);
-      --border-color: rgba(148, 163, 184, 0.14);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 24px 60px rgba(37, 99, 235, 0.18);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.65;
-      overflow-x: hidden;
-      transition: background-color var(--transition), color var(--transition);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navigation */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--bg-nav);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
-
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark{width:40px;height:40px;border-radius:50%;overflow:hidden;display:inline-flex;border:2px solid var(--accent-electric);box-shadow:var(--shadow-sm)}.brand-mark img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%}
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 28px;
-      align-items: center;
-    }
-
-    nav a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color var(--transition);
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--accent-royal);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent-royal);
-      color: var(--accent-royal);
-    }
-
-    .menu-toggle {
-      display: none;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all var(--transition);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.38);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-primary);
-      border-color: var(--border-color);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent-royal);
-      color: var(--accent-royal);
-      background: var(--accent-glow);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 132px 0 88px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -120px;
-      right: -100px;
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-glow);
-      color: var(--accent-electric);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-      border: 1px solid rgba(59, 130, 246, 0.25);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent-royal), #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-roles {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .hero-desc {
-      font-size: 1rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      margin-bottom: 30px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .social-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .social-link {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-      transition: all var(--transition);
-    }
-
-    .social-link:hover {
-      border-color: var(--accent-royal);
-      color: var(--accent-royal);
-      transform: translateY(-2px);
-    }
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-    }
-
-    .portrait-card {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.35), rgba(15, 23, 42, 0.1));
-      box-shadow: var(--shadow-lg);
-    }
-
-    .portrait-inner {
-      border-radius: calc(var(--radius-lg) - 8px);
-      overflow: hidden;
-      background: var(--bg-card);
-      aspect-ratio: 4 / 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .portrait-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .portrait-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      background: linear-gradient(160deg, #0f172a, #1e3a8a);
-      color: #f8fafc;
-    }
-
-    .portrait-initials {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2px solid rgba(96, 165, 250, 0.5);
-      background: rgba(59, 130, 246, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: 0.04em;
-    }
-
-    .portrait-fallback p {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      max-width: 240px;
-    }
-
-    /* Section Commons */
-    section {
-      padding: 84px 0;
-    }
-
-    .section-alt {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-head {
-      margin-bottom: 48px;
-      max-width: 680px;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-royal);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    /* About Grid */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-
-    .card:hover {
-      border-color: rgba(59, 130, 246, 0.35);
-      box-shadow: var(--shadow-md);
-    }
-
-    .info-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .info-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 0.94rem;
-    }
-
-    .info-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .info-label {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .info-val {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    /* Expertise Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .expertise-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-glow);
-      color: var(--accent-royal);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* Experience Timeline */
-    .timeline {
-      position: relative;
-      display: grid;
-      gap: 22px;
-      padding-left: 28px;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: var(--border-color);
-    }
-
-    .timeline-item {
-      position: relative;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -28px;
-      top: 28px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--accent-royal);
-      border: 3px solid var(--bg-primary);
-      box-shadow: 0 0 0 2px var(--accent-royal);
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .exp-role {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .exp-company {
-      color: var(--accent-electric);
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
-    .exp-duration {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-glow);
-      color: var(--accent-electric);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .exp-location {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* Skills Tags */
-    .tag-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      padding: 7px 14px;
-      border-radius: 8px;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-color);
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    /* Portfolio Gallery */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--accent-royal);
-      color: #ffffff;
-      border-color: var(--accent-royal);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      display: flex;
-      flex-direction: column;
+    .btn-outline:hover{border-color:var(--accent-royal);color:var(--accent-royal);background:var(--accent-glow)}
+    .btn-ghost{
+      background:var(--bg-card);color:var(--text-primary);border-color:var(--border-color);
     }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(59, 130, 246, 0.45);
-      box-shadow: var(--shadow-md);
-    }
-
-    .project-card.hidden {
-      display: none;
-    }
-
-    .project-thumb {
-      aspect-ratio: 16 / 10;
-      background: linear-gradient(135deg, #0b192c, #1e3a8a);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      color: #e2e8f0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      inset: 0;
-    }
-
-    .project-thumb span.placeholder-note {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      margin-bottom: 8px;
-    }
-
-    .project-body {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-cat {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-electric);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-
-    .project-body h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .project-body p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* Modal */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(3, 7, 18, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      max-width: 680px;
-      width: 100%;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(15, 23, 42, 0.75);
-      color: #ffffff;
-      font-size: 1.2rem;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .modal-media {
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #0b192c, #1e3a8a);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f8fafc;
-      padding: 24px;
-      text-align: center;
-      position: relative;
-    }
-
-    .modal-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      inset: 0;
-    }
-
-    .modal-body {
-      padding: 24px;
-    }
-
-    /* Contact Section */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 36px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-secondary);
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-      transition: border-color var(--transition);
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-royal);
-    }
-
-    .form-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-color);
-      padding: 36px 0;
-      background: var(--bg-secondary);
-    }
-
-    .footer-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .folder-grid{display:grid;gap:16px}.work-folder{border:1px solid var(--border-color);border-radius:18px;background:var(--bg-card);box-shadow:var(--shadow-sm);overflow:hidden;transition:all var(--transition)}.work-folder:hover{border-color:var(--accent-electric);box-shadow:var(--shadow-md);transform:translateY(-2px)}.folder-summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer}.folder-summary::-webkit-details-marker{display:none}.folder-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:var(--accent-electric);background:var(--accent-glow);font-size:1.4rem}.folder-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.folder-heading strong{font-size:1rem}.folder-heading small{color:var(--text-muted);font-size:.83rem}.folder-count{color:var(--accent-electric);background:var(--accent-glow);border-radius:999px;padding:5px 11px;font-size:.75rem;font-weight:700}.folder-chevron{color:var(--text-muted);font-size:1.5rem;transition:transform var(--transition)}.work-folder[open] .folder-chevron{transform:rotate(180deg)}.folder-content{padding:0 22px 24px}.folder-intro,.folder-empty{color:var(--text-muted);font-size:.9rem}.folder-intro{margin-bottom:18px}.folder-empty a{display:inline-block;margin-left:8px;color:var(--accent-electric);font-weight:700}.preview-hint{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;color:white;background:#07152ddd;font-size:.72rem;opacity:0;transition:all var(--transition)}.project-card:hover .preview-hint,.project-card:focus-visible .preview-hint{opacity:1}.project-thumb img{object-fit:contain;background:#08152b;transition:transform .5s ease}.project-card:hover .project-thumb img{transform:scale(1.035)}.project-card:focus-visible,.folder-summary:focus-visible,.social-link:focus-visible{outline:3px solid var(--accent-electric);outline-offset:3px}.org-link{display:inline-block;transition:all var(--transition)}.org-link:hover{color:var(--accent-royal);transform:translateX(3px);text-decoration:underline}.footer-social .social-link{width:40px;height:40px;border-radius:50%;font-weight:800;display:inline-flex;align-items:center;justify-content:center}.work-folder[open] .folder-icon{background:var(--accent-royal);color:#fff}.modal-content{max-width:920px}.modal-media img{max-height:70vh;width:100%;object-fit:contain}
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .grid-3,
-      .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .btn-ghost:hover{border-color:var(--accent-royal);color:var(--accent-royal)}
+
+    .hero{
+      padding:132px 0 88px;position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:"";position:absolute;top:-120px;right:-100px;width:520px;height:520px;
+      background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);
+      pointer-events:none;z-index:0;
+    }
+    .hero-grid{
+      position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+      background:var(--accent-glow);color:var(--accent-electric);font-size:.85rem;font-weight:600;
+      margin-bottom:20px;border:1px solid rgba(59,130,246,.25);
+    }
+    .hero h1{
+      font-size:clamp(2.4rem,4.8vw,3.8rem);line-height:1.1;letter-spacing:-.03em;
+      font-weight:800;margin-bottom:16px;
+    }
+    .hero h1 span{
+      background:linear-gradient(135deg,var(--accent-royal),#60a5fa);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .hero-roles{
+      font-size:1.1rem;font-weight:600;color:var(--text-secondary);margin-bottom:18px;
+    }
+    .hero-desc{
+      font-size:1rem;color:var(--text-muted);max-width:560px;margin-bottom:30px;
+    }
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+    .hero-pill{
+      padding:8px 14px;border-radius:999px;border:1px solid var(--border-color);
+      background:var(--bg-card);color:var(--text-secondary);font-size:.85rem;font-weight:600;
+    }
+    .social-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .social-link{
+      width:40px;height:40px;border-radius:10px;background:var(--bg-card);
+      border:1px solid var(--border-color);display:inline-flex;align-items:center;justify-content:center;
+      color:var(--text-secondary);transition:all var(--transition);
+    }
+    .social-link:hover{border-color:var(--accent-royal);color:var(--accent-royal);transform:translateY(-2px)}
+
+    .hero-visual{display:flex;justify-content:center}
+    .portrait-card{
+      position:relative;width:100%;max-width:360px;border-radius:var(--radius-lg);padding:12px;
+      background:linear-gradient(145deg,rgba(59,130,246,.35),rgba(15,23,42,.1));box-shadow:var(--shadow-lg);
+      transition:transform var(--transition), box-shadow var(--transition);
+    }
+    .portrait-card:hover{transform:translateY(-3px)}
+    .portrait-inner{
+      border-radius:calc(var(--radius-lg) - 8px);overflow:hidden;background:var(--bg-card);
+      aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;position:relative;
+    }
+    .portrait-inner img{
+      width:100%;height:100%;object-fit:cover;object-position:top center;
+      animation:float 8s ease-in-out infinite;
+    }
+    .portrait-fallback{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:24px;background:linear-gradient(160deg,#0f172a,#1e3a8a);color:#f8fafc;
+    }
+    .portrait-initials{
+      width:96px;height:96px;border-radius:50%;border:2px solid rgba(96,165,250,.5);
+      background:rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;
+      font-size:2rem;font-weight:800;margin-bottom:16px;letter-spacing:.04em;
+    }
+    .portrait-fallback p{font-size:.85rem;color:#cbd5e1;max-width:240px}
+
+    section{padding:84px 0}
+    .section-alt{background:var(--bg-secondary);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+    .section-head{margin-bottom:48px;max-width:740px}
+    .section-label{
+      display:inline-block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+      color:var(--accent-royal);margin-bottom:10px;
+    }
+    .section-title{
+      font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px;
+    }
+    .section-subtitle{color:var(--text-muted);font-size:1rem}
+    .section-note{
+      margin-top:16px;color:var(--text-muted);font-size:.95rem;max-width:720px;
+    }
+
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+    .card{
+      background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);
+      padding:28px;box-shadow:var(--shadow-sm);
+      transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover{border-color:rgba(59,130,246,.35);box-shadow:var(--shadow-md)}
+    .info-list{display:grid;gap:14px}
+    .info-item{
+      display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;
+      border-bottom:1px solid var(--border-color);font-size:.94rem;
+    }
+    .info-item:last-child{border-bottom:none;padding-bottom:0}
+    .info-label{color:var(--text-muted);font-weight:500}
+    .info-val{font-weight:600;text-align:right}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .expertise-icon{
+      width:44px;height:44px;border-radius:12px;background:var(--accent-glow);color:var(--accent-royal);
+      display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;
+    }
+    .card h3{font-size:1.12rem;font-weight:700;margin-bottom:10px}
+    .card p{color:var(--text-muted);font-size:.94rem}
+    .muted-link{color:var(--accent-electric);font-weight:700}
+    .muted-link:hover{text-decoration:underline}
+
+    .timeline{position:relative;display:grid;gap:22px;padding-left:28px}
+    .timeline::before{
+      content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--border-color)
+    }
+    .timeline-item{position:relative}
+    .timeline-dot{
+      position:absolute;left:-28px;top:28px;width:16px;height:16px;border-radius:50%;
+      background:var(--accent-royal);border:3px solid var(--bg-primary);box-shadow:0 0 0 2px var(--accent-royal)
+    }
+    .exp-header{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px
+    }
+    .exp-role{font-size:1.15rem;font-weight:700}
+    .exp-company{color:var(--accent-electric);font-weight:600;font-size:.98rem}
+    .exp-duration{
+      display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent-glow);
+      color:var(--accent-electric);font-size:.82rem;font-weight:600
+    }
+    .exp-location{font-size:.88rem;color:var(--text-muted)}
+
+    .tag-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .tag{
+      padding:7px 14px;border-radius:8px;background:var(--bg-primary);border:1px solid var(--border-color);
+      font-size:.88rem;font-weight:500;color:var(--text-secondary)
+    }
+
+    .portfolio-top{
+      display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:30px
+    }
+    .portfolio-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    }
+    .folder-grid{display:grid;gap:16px}
+    .work-folder{
+      border:1px solid var(--border-color);border-radius:18px;background:var(--bg-card);box-shadow:var(--shadow-sm);
+      overflow:hidden;transition:all var(--transition)
+    }
+    .work-folder:hover{border-color:var(--accent-electric);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+    .folder-summary{
+      list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer
+    }
+    .folder-summary::-webkit-details-marker{display:none}
+    .folder-icon{
+      width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:var(--accent-electric);
+      background:var(--accent-glow);font-size:1.4rem;flex:0 0 auto
+    }
+    .folder-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+    .folder-heading strong{font-size:1rem}
+    .folder-heading small{color:var(--text-muted);font-size:.83rem}
+    .folder-count{
+      color:var(--accent-electric);background:var(--accent-glow);border-radius:999px;padding:5px 11px;
+      font-size:.75rem;font-weight:700;flex:0 0 auto
+    }
+    .folder-chevron{color:var(--text-muted);font-size:1.5rem;transition:transform var(--transition)}
+    .work-folder[open] .folder-chevron{transform:rotate(180deg)}
+    .folder-content{padding:0 22px 24px}
+    .folder-intro,.folder-empty{color:var(--text-muted);font-size:.9rem}
+    .folder-intro{margin-bottom:18px}
+    .folder-empty a{
+      display:inline-block;margin-left:8px;color:var(--accent-electric);font-weight:700
+    }
+
+    .project-card{
+      background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);overflow:hidden;
+      cursor:pointer;transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display:flex;flex-direction:column
+    }
+    .project-card:hover{
+      transform:translateY(-4px);border-color:rgba(59,130,246,.45);box-shadow:var(--shadow-md)
+    }
+    .project-card.hidden{display:none}
+    .project-card:focus-visible{outline:3px solid var(--accent-electric);outline-offset:3px}
+    .project-thumb{
+      aspect-ratio:16/10;background:linear-gradient(135deg,#0b192c,#1e3a8a);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:20px;text-align:center;color:#e2e8f0;position:relative;overflow:hidden
+    }
+    .project-thumb img{
+      width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#08152b;
+      transition:transform .5s ease;
+    }
+    .project-card:hover .project-thumb img{transform:scale(1.035)}
+    .project-thumb span.placeholder-note{
+      font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:6px;
+      background:rgba(255,255,255,.12);margin-bottom:8px
+    }
+    .preview-hint{
+      position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;color:#fff;
+      background:#07152ddd;font-size:.72rem;opacity:0;transition:all var(--transition)
+    }
+    .project-card:hover .preview-hint,.project-card:focus-visible .preview-hint{opacity:1}
+    .project-body{padding:20px;flex:1;display:flex;flex-direction:column}
+    .project-cat{
+      font-size:.78rem;font-weight:700;color:var(--accent-electric);text-transform:uppercase;letter-spacing:.06em;
+      margin-bottom:6px
+    }
+    .project-body h3{font-size:1.05rem;margin-bottom:6px}
+    .project-body p{font-size:.88rem;color:var(--text-muted)}
+    .portfolio-link-card{
+      margin-top:24px;padding:22px;border-radius:18px;border:1px solid var(--border-color);
+      background:linear-gradient(180deg,var(--bg-card),rgba(37,99,235,.04))
+    }
+    .portfolio-link-card p{margin-bottom:14px}
+
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px}
+    .form-group{margin-bottom:18px}
+    label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:var(--text-secondary)}
+    input,textarea{
+      width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border-color);
+      background:var(--bg-primary);color:var(--text-primary);font-family:inherit;font-size:.95rem;
+      transition:border-color var(--transition), box-shadow var(--transition)
+    }
+    input:focus,textarea:focus{
+      outline:none;border-color:var(--accent-royal);box-shadow:0 0 0 4px var(--accent-glow)
+    }
+    .form-note{font-size:.82rem;color:var(--text-muted);margin-top:10px}
+
+    footer{
+      border-top:1px solid var(--border-color);padding:36px 0;background:var(--bg-secondary)
+    }
+    .footer-wrap{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+      font-size:.9rem;color:var(--text-muted)
+    }
+    .footer-social .social-link{
+      width:40px;height:40px;border-radius:50%;font-weight:800;display:inline-flex;
+      align-items:center;justify-content:center
+    }
+
+    .modal{
+      position:fixed;inset:0;z-index:2000;background:rgba(3,7,18,.82);backdrop-filter:blur(6px);
+      display:none;align-items:center;justify-content:center;padding:24px
+    }
+    .modal.open{display:flex}
+    .modal-content{
+      background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);
+      max-width:920px;width:100%;overflow:hidden;box-shadow:var(--shadow-lg);position:relative
+    }
+    .modal-close{
+      position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.75);color:#fff;font-size:1.2rem;
+      cursor:pointer;z-index:2
+    }
+    .modal-media{
+      aspect-ratio:16/9;background:linear-gradient(135deg,#0b192c,#1e3a8a);display:flex;align-items:center;
+      justify-content:center;color:#f8fafc;padding:24px;text-align:center;position:relative
+    }
+    .modal-media img{
+      width:100%;height:100%;object-fit:contain;max-height:70vh;position:absolute;inset:0;background:#08152b
+    }
+    .modal-body{padding:24px}
+
+    .reveal{
+      opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease
+    }
+    .reveal.visible{
+      opacity:1;transform:translateY(0)
+    }
+    .back-to-top{
+      position:fixed;right:18px;bottom:18px;z-index:900;
+      width:44px;height:44px;border-radius:50%;border:1px solid var(--border-color);
+      background:var(--bg-card);color:var(--text-primary);display:grid;place-items:center;
+      box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transform:translateY(10px);
+      transition:opacity var(--transition), transform var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .back-to-top.show{
+      opacity:1;pointer-events:auto;transform:translateY(0)
+    }
+    .back-to-top:hover{
+      border-color:var(--accent-royal);color:var(--accent-royal)
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{
+        animation:none !important;
+        transition:none !important;
       }
     }
 
-    @media (max-width: 720px) {
-      nav {
-        position: fixed;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: var(--bg-secondary);
-        border-bottom: 1px solid var(--border-color);
-        padding: 20px 24px;
-        display: none;
-      }
-
-      nav.open {
-        display: block;
-      }
-
-      nav ul {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .grid-3,
-      .grid-2,
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 1080px){
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-visual{order:-1}
+      .grid-3,.portfolio-grid{grid-template-columns:repeat(2,1fr)}
     }
 
-    /* Print CV Styles */
-    @media print {
-      header, .filter-bar, .hero-cta, .social-row, #contact form, footer, .modal {
-        display: none !important;
+    @media (max-width: 720px){
+      nav{
+        position:fixed;top:72px;left:0;right:0;background:var(--bg-secondary);
+        border-bottom:1px solid var(--border-color);padding:20px 24px;display:none
       }
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
+      nav.open{display:block}
+      nav ul{flex-direction:column;align-items:flex-start;gap:16px}
+      .menu-toggle{display:inline-flex}
+      .grid-3,.grid-2,.portfolio-grid{grid-template-columns:1fr}
+      .nav-wrap{gap:12px}
+      .brand{font-size:1rem}
+    }
+
+    @media print{
+      header,.hero-cta,.social-row,.back-to-top,#contact form,footer,.modal,.portfolio-link-card{
+        display:none !important
       }
-      section {
-        padding: 20px 0 !important;
-      }
-      .card {
-        border: 1px solid #cccccc !important;
-        box-shadow: none !important;
-        page-break-inside: avoid;
-      }
+      body{background:#ffffff !important;color:#000000 !important}
+      section{padding:20px 0 !important}
+      .card{border:1px solid #cccccc !important;box-shadow:none !important;page-break-inside:avoid}
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
 
-  <!-- Header -->
   <header>
     <div class="container nav-wrap">
-      <a href="#home" class="brand">
-        <span class="brand-mark"><img src="assets/portrait.jpg" alt="Santo"></span>
+      <a href="#home" class="brand" aria-label="Kawser Ahmed Santo home">
+        <span class="brand-mark"><img src="assets/portrait.jpg" alt="Santo portrait thumbnail" /></span>
         <span>Kawser Ahmed Santo</span>
       </a>
 
@@ -920,7 +474,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme" type="button">
           <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -933,7 +487,7 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
-        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle mobile menu">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -944,431 +498,612 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="hero-badge">Uttara, Dhaka, Bangladesh</span>
-        <h1>Kawser Ahmed <span>Santo</span></h1>
-        <p class="hero-roles">Executive &ndash; HR &amp; IT &bull; Graphic Designer &bull; IT &amp; Operations</p>
-        <p class="hero-desc">
-          I bring together HR and IT operations, hospitality administration, and graphic design. I focus on keeping people, systems, and visual communication working clearly and reliably.
-        </p>
+  <main id="mainContent">
+    <section id="home" class="hero reveal">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Uttara, Dhaka, Bangladesh</span>
+          <h1>Kawser Ahmed <span>Santo</span></h1>
+          <p class="hero-roles">Executive &ndash; HR &amp; IT &bull; Graphic Designer &bull; IT &amp; Operations</p>
+          <p class="hero-desc">
+            I bring together HR and IT operations, hospitality administration, and graphic design. I focus on keeping people, systems, and visual communication working clearly and reliably.
+          </p>
 
-        <div class="hero-cta">
-          <a href="#portfolio" class="btn btn-primary">View Creative Portfolio</a>
-          <button type="button" class="btn btn-outline" onclick="window.print()" aria-label="Print this portfolio or save it as a PDF">Print / Save as PDF</button>
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn btn-primary">View Creative Portfolio</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()" aria-label="Print this portfolio or save it as a PDF">Print / Save as PDF</button>
+          </div>
+
+          <div class="hero-pills" aria-label="Core focus">
+            <span class="hero-pill">HR Management</span>
+            <span class="hero-pill">IT Support</span>
+            <span class="hero-pill">Graphic Design</span>
+            <span class="hero-pill">Digital Communication</span>
+          </div>
+
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1EL6tGCRsP/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://www.instagram.com/kawser_ahmed_santo/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp" title="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+          </div>
         </div>
 
-        <div class="social-row">
-          <a href="https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a>
-          <a href="https://www.facebook.com/share/1EL6tGCRsP/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-          </a>
-          <a href="https://www.instagram.com/kawser_ahmed_santo/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-          </a>
-          <a href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp" title="WhatsApp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="portrait-card">
-          <div class="portrait-inner">
-            <img src="assets/portrait.jpg" alt="Formal portrait of Kawser Ahmed Santo" fetchpriority="high" />
+        <div class="hero-visual">
+          <div class="portrait-card">
+            <div class="portrait-inner">
+              <img src="assets/portrait.jpg" alt="Formal portrait of Kawser Ahmed Santo" fetchpriority="high" decoding="async" />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">About Me</span>
-        <h2 class="section-title">Corporate Operations &amp; Creative Design</h2>
-        <p class="section-subtitle">Combining practical HR, IT, and hospitality operations experience with hands-on graphic design expertise.</p>
+    <section id="about" class="section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Corporate Operations &amp; Creative Design</h2>
+          <p class="section-subtitle">Combining practical HR, IT, and hospitality operations experience with hands-on graphic design expertise.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>Professional Profile</h3>
+            <p style="margin-bottom:14px;">
+              I am <strong>Kawser Ahmed Santo</strong>, currently working at <strong>The Elite Residence Dhaka</strong> as <strong>Executive &ndash; HR &amp; IT</strong>. My experience also includes graphic design and print production with <strong>Jago Printers</strong> and <strong>Dhaka Media House</strong>.
+            </p>
+            <p>
+              My background includes HR and administrative coordination, hospitality operations, IT support, print production, brand identity, and customer-facing sales. I value dependable execution, clear communication, and practical solutions.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Personal Details</h3>
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label">Full Name</span>
+                <strong class="info-val">Kawser Ahmed Santo</strong>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Location</span>
+                <span class="info-val">Uttara, Dhaka, Bangladesh</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Current Organization</span>
+                <span class="info-val">The Elite Residence Dhaka</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Professional Focus</span>
+                <span class="info-val">HR, IT &amp; Graphic Design</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Creative Portfolio</span>
+                <a class="info-val muted-link" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Behance Profile ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="about-grid">
-        <div class="card">
-          <h3>Professional Profile</h3>
-          <p style="margin-bottom: 14px;">
-            I am <strong>Kawser Ahmed Santo</strong>, currently working at <strong>The Elite Residence Dhaka</strong> as <strong>Executive &ndash; HR &amp; IT</strong>. My experience also includes graphic design and print production with <strong>Jago Printers</strong> and <strong>Dhaka Media House</strong>.
-          </p>
+    <section id="expertise" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Professional Expertise</span>
+          <h2 class="section-title">Core Areas of Focus</h2>
+          <p class="section-subtitle">Structured across corporate HR &amp; IT operations and visual brand communication.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="expertise-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3>HR &amp; Operations</h3>
+            <p>Day-to-day operational coordination, staff administration, documentation, and workplace process management in hospitality environments.</p>
+          </div>
+
+          <div class="card">
+            <div class="expertise-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3>IT Support &amp; Systems</h3>
+            <p>Office IT troubleshooting, software setup, data management using MS Office tools, and reliable digital operations support.</p>
+          </div>
+
+          <div class="card">
+            <div class="expertise-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+            </div>
+            <h3>Graphic &amp; Print Design</h3>
+            <p>Creating brand visuals, marketing creatives, print-ready layouts, and social media graphics using Illustrator, Photoshop, and InDesign.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Work Experience</span>
+          <h2 class="section-title">Employment History</h2>
+          <p class="section-subtitle">My roles and organizations.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Executive &ndash; HR &amp; IT</h3>
+                  <a class="exp-company" href="https://www.eliteresidencedhaka.com/" target="_blank" rel="noopener noreferrer">The Elite Residence Dhaka ↗</a>
+                </div>
+                <span class="exp-duration">3+ years · Present</span>
+              </div>
+              <p class="exp-location">House #50, Road #11, Sector #04, Uttara, Dhaka-1230.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Senior IT</h3>
+                  <a class="exp-company" href="https://www.hotelthenasresidence.com/" target="_blank" rel="noopener noreferrer">Hotel The NAS Residence ↗</a>
+                </div>
+                <span class="exp-duration">10 Months</span>
+              </div>
+              <p class="exp-location">House #46, Road #06, Sector #09, Uttara, Dhaka-1230.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Graphic Designer</h3>
+                  <a class="exp-company" href="https://www.jagoprinters.com/" target="_blank" rel="noopener noreferrer">Jago Printers ↗</a>
+                </div>
+                <span class="exp-duration">2 years</span>
+              </div>
+              <p class="exp-location">Mirpur-10, Dhaka-1216.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Graphic Designer</h3>
+                  <a class="exp-company" href="https://www.dhakamediahouse.com/" target="_blank" rel="noopener noreferrer">Dhaka Media House ↗</a>
+                </div>
+                <span class="exp-duration">01 Year</span>
+              </div>
+              <p class="exp-location">Mirpur-10, Dhaka-1216.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Sales Executive</h3>
+                  <a class="exp-company" href="https://www.rongmala.com/" target="_blank" rel="noopener noreferrer">Rongmala.com ↗</a>
+                </div>
+                <span class="exp-duration">1 year 6 months</span>
+              </div>
+              <p class="exp-location">Mirpur-06, Dhaka-1216.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Skills &amp; Software</span>
+          <h2 class="section-title">Technical &amp; Language Capabilities</h2>
+          <p class="section-subtitle">Software, tools and languages I use.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Graphic Design Software</h3>
+            <p>Tools used for branding, print layouts, and visual communication.</p>
+            <div class="tag-group">
+              <span class="tag">Adobe Illustrator</span>
+              <span class="tag">Adobe Photoshop</span>
+              <span class="tag">Adobe InDesign</span>
+              <span class="tag">Figma (Beginner)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Office &amp; Productivity</h3>
+            <p>Software used for HR documentation, reporting, and daily IT operations.</p>
+            <div class="tag-group">
+              <span class="tag">MS Word</span>
+              <span class="tag">MS Excel</span>
+              <span class="tag">MS Access</span>
+              <span class="tag">MS PowerPoint</span>
+              <span class="tag">Internet Browsing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Languages</h3>
+            <p>Spoken and written communication abilities.</p>
+            <div class="tag-group">
+              <span class="tag">Bengali (Native)</span>
+              <span class="tag">English (Fluent)</span>
+              <span class="tag">Hindi (Basic)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Education</span>
+          <h2 class="section-title">Academic Qualification</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="exp-header">
+              <div>
+                <h3>Diploma in Electronics</h3>
+                <a class="exp-company" href="https://jhenaidah.polytech.gov.bd/" target="_blank" rel="noopener noreferrer">Jhenaidah Polytechnic Institute ↗</a>
+              </div>
+              <span class="exp-duration">BTEB</span>
+            </div>
+            <p>Department: Electronics &bull; <strong>Studied up to 5th Semester</strong></p>
+          </div>
+
+          <div class="card">
+            <div class="exp-header">
+              <div>
+                <h3>Secondary School Certificate (SSC)</h3>
+                <a class="exp-company" href="https://www.machhparahighschool.edu.bd/" target="_blank" rel="noopener noreferrer">Machpara M.L. High School ↗</a>
+              </div>
+              <span class="exp-duration">2019</span>
+            </div>
+            <p>Group: Science &bull; GPA: <strong>4.17 (Out of 5.00)</strong> &bull; Board: Dhaka</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Selected Creative Work</span>
+          <h2 class="section-title">My Design Portfolio</h2>
+          <p class="section-subtitle">Open a project folder to explore selected visual communication, branding and digital design.</p>
+          <p class="section-note">Current featured set: one hotel campaign series with five artworks. Additional verified folders are organized below for future additions without pretending work exists before it does.</p>
+        </div>
+
+        <div class="portfolio-top">
+          <a class="btn btn-primary" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Explore More on Behance ↗</a>
+        </div>
+
+        <div class="folder-grid">
+          <details class="work-folder" open>
+            <summary class="folder-summary">
+              <span class="folder-icon">▣</span>
+              <span class="folder-heading">
+                <strong>Social Media &amp; Marketing</strong>
+                <small>One Hotel. Two Escapes. · The Elite Residence Dhaka</small>
+              </span>
+              <span class="folder-count">5 artworks</span>
+              <span class="folder-chevron">⌄</span>
+            </summary>
+            <div class="folder-content">
+              <p class="folder-intro">Day Long and Night Stay promotional campaign. Select an artwork to view its full design.</p>
+              <div class="portfolio-grid">
+                <article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 1" data-img="assets/projects/ERD01.webp" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts.">
+                  <div class="project-thumb">
+                    <img src="assets/projects/ERD01.webp" alt="One Hotel Two Escapes artwork 1" loading="lazy" decoding="async">
+                    <span class="preview-hint">Open artwork ↗</span>
+                  </div>
+                  <div class="project-body">
+                    <span class="project-cat">Campaign artwork 01</span>
+                    <h3>One Hotel. Two Escapes.</h3>
+                  </div>
+                </article>
+
+                <article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 2" data-img="assets/projects/ERD02.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts.">
+                  <div class="project-thumb">
+                    <img src="assets/projects/ERD02.png" alt="One Hotel Two Escapes artwork 2" loading="lazy" decoding="async">
+                    <span class="preview-hint">Open artwork ↗</span>
+                  </div>
+                  <div class="project-body">
+                    <span class="project-cat">Campaign artwork 02</span>
+                    <h3>One Hotel. Two Escapes.</h3>
+                  </div>
+                </article>
+
+                <article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 3" data-img="assets/projects/ERD03.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts.">
+                  <div class="project-thumb">
+                    <img src="assets/projects/ERD03.png" alt="One Hotel Two Escapes artwork 3" loading="lazy" decoding="async">
+                    <span class="preview-hint">Open artwork ↗</span>
+                  </div>
+                  <div class="project-body">
+                    <span class="project-cat">Campaign artwork 03</span>
+                    <h3>One Hotel. Two Escapes.</h3>
+                  </div>
+                </article>
+
+                <article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 4" data-img="assets/projects/ERD04.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts.">
+                  <div class="project-thumb">
+                    <img src="assets/projects/ERD04.png" alt="One Hotel Two Escapes artwork 4" loading="lazy" decoding="async">
+                    <span class="preview-hint">Open artwork ↗</span>
+                  </div>
+                  <div class="project-body">
+                    <span class="project-cat">Campaign artwork 04</span>
+                    <h3>One Hotel. Two Escapes.</h3>
+                  </div>
+                </article>
+
+                <article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 5" data-img="assets/projects/ERD05.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts.">
+                  <div class="project-thumb">
+                    <img src="assets/projects/ERD05.png" alt="One Hotel Two Escapes artwork 5" loading="lazy" decoding="async">
+                    <span class="preview-hint">Open artwork ↗</span>
+                  </div>
+                  <div class="project-body">
+                    <span class="project-cat">Campaign artwork 05</span>
+                    <h3>One Hotel. Two Escapes.</h3>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </details>
+
+          <details class="work-folder">
+            <summary class="folder-summary">
+              <span class="folder-icon">✳</span>
+              <span class="folder-heading">
+                <strong>Brand Identity &amp; Logo Design</strong>
+                <small>Identity systems and brand applications</small>
+              </span>
+              <span class="folder-count">Behance</span>
+              <span class="folder-chevron">⌄</span>
+            </summary>
+            <div class="folder-content folder-empty">
+              Selected identity projects will be added as verified case studies.
+              <a href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Browse Behance ↗</a>
+            </div>
+          </details>
+
+          <details class="work-folder">
+            <summary class="folder-summary">
+              <span class="folder-icon">▤</span>
+              <span class="folder-heading">
+                <strong>Print &amp; Editorial Design</strong>
+                <small>Print layouts and production design</small>
+              </span>
+              <span class="folder-count">Behance</span>
+              <span class="folder-chevron">⌄</span>
+            </summary>
+            <div class="folder-content folder-empty">
+              This folder is ready for verified print projects.
+              <a href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Browse Behance ↗</a>
+            </div>
+          </details>
+
+          <details class="work-folder">
+            <summary class="folder-summary">
+              <span class="folder-icon">▧</span>
+              <span class="folder-heading">
+                <strong>Digital &amp; Web Design</strong>
+                <small>Web layouts and interface concepts</small>
+              </span>
+              <span class="folder-count">Behance</span>
+              <span class="folder-chevron">⌄</span>
+            </summary>
+            <div class="folder-content folder-empty">
+              This folder is ready for completed digital projects.
+              <a href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Browse Behance ↗</a>
+            </div>
+          </details>
+        </div>
+
+        <div class="portfolio-link-card card">
+          <h3>Portfolio organization</h3>
           <p>
-            My background includes HR and administrative coordination, hospitality operations, IT support, print production, brand identity, and customer-facing sales. I value dependable execution, clear communication, and practical solutions.
+            The current website highlights the verified Elite Residence campaign series, while the other folders stay clearly labeled for future verified work.
+            That keeps the structure clean, expandable, and honest.
           </p>
-        </div>
-
-        <div class="card">
-          <h3>Personal Details</h3>
-          <div class="info-list">
-            <div class="info-item">
-              <span class="info-label">Full Name</span>
-              <strong class="info-val">Kawser Ahmed Santo</strong>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Location</span>
-              <span class="info-val">Uttara, Dhaka, Bangladesh</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Current Organization</span>
-              <span class="info-val">The Elite Residence Dhaka</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Professional Focus</span>
-              <span class="info-val">HR, IT &amp; Graphic Design</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Creative Portfolio</span>
-              <a class="info-val" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Behance Profile ↗</a>
-            </div>
-          </div>
+          <a class="btn btn-ghost" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Open Behance Case Studies ↗</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Expertise Section -->
-  <section id="expertise">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Professional Expertise</span>
-        <h2 class="section-title">Core Areas of Focus</h2>
-        <p class="section-subtitle">Structured across corporate HR &amp; IT operations and visual brand communication.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="expertise-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          </div>
-          <h3>HR &amp; Operations</h3>
-          <p>Day-to-day operational coordination, staff administration, documentation, and workplace process management in hospitality environments.</p>
+    <section id="contact" class="section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Get in Touch</span>
+          <h2 class="section-title">Contact Information</h2>
+          <p class="section-subtitle">Reach out directly for HR &amp; IT roles, graphic design projects, or collaborations.</p>
         </div>
 
-        <div class="card">
-          <div class="expertise-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          </div>
-          <h3>IT Support &amp; Systems</h3>
-          <p>Office IT troubleshooting, software setup, data management using MS Office tools, and reliable digital operations support.</p>
-        </div>
-
-        <div class="card">
-          <div class="expertise-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
-          </div>
-          <h3>Graphic &amp; Print Design</h3>
-          <p>Creating brand visuals, marketing creatives, print-ready layouts, and social media graphics using Illustrator, Photoshop, and InDesign.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience Section -->
-  <section id="experience" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Work Experience</span>
-        <h2 class="section-title">Employment History</h2>
-        <p class="section-subtitle">My roles and organizations.</p>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
+        <div class="contact-grid">
           <div class="card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Executive &ndash; HR &amp; IT</h3>
-                <a class="exp-company org-link" href="https://www.eliteresidencedhaka.com/" target="_blank" rel="noopener noreferrer">The Elite Residence Dhaka ↗</a>
+            <h3>Direct Details</h3>
+            <div class="info-list" style="margin-top:16px;">
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <a class="info-val muted-link" href="mailto:k.a.santo.info@gmail.com">k.a.santo.info@gmail.com</a>
               </div>
-              <span class="exp-duration">3+ years · Present</span>
-            </div>
-            <p class="exp-location">House #50, Road #11, Sector #04, Uttara, Dhaka-1230.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Senior IT</h3>
-                <a class="exp-company org-link" href="https://www.hotelthenasresidence.com/" target="_blank" rel="noopener noreferrer">Hotel The NAS Residence ↗</a>
+              <div class="info-item">
+                <span class="info-label">Location</span>
+                <span class="info-val">Uttara, Dhaka, Bangladesh</span>
               </div>
-              <span class="exp-duration">10 Months</span>
-            </div>
-            <p class="exp-location">House #46, Road #06, Sector #09, Uttara, Dhaka-1230.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Graphic Designer</h3>
-                <a class="exp-company org-link" href="https://www.jagoprinters.com/" target="_blank" rel="noopener noreferrer">Jago Printers ↗</a>
+              <div class="info-item">
+                <span class="info-label">WhatsApp</span>
+                <a class="info-val muted-link" href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer">Start a WhatsApp Chat ↗</a>
               </div>
-              <span class="exp-duration">2 years</span>
-            </div>
-            <p class="exp-location">Mirpur-10, Dhaka-1216.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Graphic Designer</h3>
-                <a class="exp-company org-link" href="https://www.dhakamediahouse.com/" target="_blank" rel="noopener noreferrer">Dhaka Media House ↗</a>
+              <div class="info-item">
+                <span class="info-label">Behance</span>
+                <a class="info-val muted-link" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">design_authority ↗</a>
               </div>
-              <span class="exp-duration">01 Year</span>
-            </div>
-            <p class="exp-location">Mirpur-10, Dhaka-1216.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="card">
-            <div class="exp-header">
-              <div>
-                <h3 class="exp-role">Sales Executive</h3>
-                <a class="exp-company org-link" href="https://www.rongmala.com/" target="_blank" rel="noopener noreferrer">Rongmala.com ↗</a>
-              </div>
-              <span class="exp-duration">1 year 6 months</span>
-            </div>
-            <p class="exp-location">Mirpur-06, Dhaka-1216.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Skills &amp; Software</span>
-        <h2 class="section-title">Technical &amp; Language Capabilities</h2>
-        <p class="section-subtitle">Software, tools and languages I use.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>Graphic Design Software</h3>
-          <p>Tools used for branding, print layouts, and visual communication.</p>
-          <div class="tag-group">
-            <span class="tag">Adobe Illustrator</span>
-            <span class="tag">Adobe Photoshop</span>
-            <span class="tag">Adobe InDesign</span>
-            <span class="tag">Figma (Beginner)</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Office &amp; Productivity</h3>
-          <p>Software used for HR documentation, reporting, and daily IT operations.</p>
-          <div class="tag-group">
-            <span class="tag">MS Word</span>
-            <span class="tag">MS Excel</span>
-            <span class="tag">MS Access</span>
-            <span class="tag">MS PowerPoint</span>
-            <span class="tag">Internet Browsing</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Languages</h3>
-          <p>Spoken and written communication abilities.</p>
-          <div class="tag-group">
-            <span class="tag">Bengali (Native)</span>
-            <span class="tag">English (Fluent)</span>
-            <span class="tag">Hindi (Basic)</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education Section -->
-  <section id="education" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Education</span>
-        <h2 class="section-title">Academic Qualification</h2>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="exp-header">
-            <div>
-              <h3>Diploma in Electronics</h3>
-              <a class="exp-company org-link" href="https://jhenaidah.polytech.gov.bd/" target="_blank" rel="noopener noreferrer">Jhenaidah Polytechnic Institute ↗</a>
-            </div>
-            <span class="exp-duration">BTEB</span>
-          </div>
-          <p>Department: Electronics &bull; <strong>Studied up to 5th Semester</strong></p>
-        </div>
-
-        <div class="card">
-          <div class="exp-header">
-            <div>
-              <h3>Secondary School Certificate (SSC)</h3>
-              <a class="exp-company org-link" href="https://www.machhparahighschool.edu.bd/" target="_blank" rel="noopener noreferrer">Machpara M.L. High School ↗</a>
-            </div>
-            <span class="exp-duration">2019</span>
-          </div>
-          <p>Group: Science &bull; GPA: <strong>4.17 (Out of 5.00)</strong> &bull; Board: Dhaka</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portfolio Gallery -->
-  <section id="portfolio"><div class="container"><div class="section-head"><span class="section-label">Selected Creative Work</span><h2 class="section-title">My Design Portfolio</h2><p class="section-subtitle">Open a project folder to explore selected visual communication, branding and digital design.</p><p style="margin-top:16px"><a class="btn btn-primary" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Explore More on Behance ↗</a></p></div>
-  <div class="folder-grid"><details class="work-folder" open><summary class="folder-summary"><span class="folder-icon">▣</span><span class="folder-heading"><strong>Social Media &amp; Marketing</strong><small>One Hotel. Two Escapes. · The Elite Residence Dhaka</small></span><span class="folder-count">5 artworks</span><span class="folder-chevron">⌄</span></summary><div class="folder-content"><p class="folder-intro">Day Long and Night Stay promotional campaign. Select an artwork to view its full design.</p><div class="portfolio-grid"><article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 1" data-img="assets/projects/ERD01.webp" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD01.webp" alt="One Hotel Two Escapes artwork 1" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 01</span><h3>One Hotel. Two Escapes.</h3></div></article>
-<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 2" data-img="assets/projects/ERD02.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD02.png" alt="One Hotel Two Escapes artwork 2" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 02</span><h3>One Hotel. Two Escapes.</h3></div></article>
-<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 3" data-img="assets/projects/ERD03.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD03.png" alt="One Hotel Two Escapes artwork 3" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 03</span><h3>One Hotel. Two Escapes.</h3></div></article>
-<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 4" data-img="assets/projects/ERD04.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD04.png" alt="One Hotel Two Escapes artwork 4" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 04</span><h3>One Hotel. Two Escapes.</h3></div></article>
-<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 5" data-img="assets/projects/ERD05.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD05.png" alt="One Hotel Two Escapes artwork 5" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 05</span><h3>One Hotel. Two Escapes.</h3></div></article></div></div></details>
-  <!-- hidden until work is added
-<details class="work-folder"><summary class="folder-summary"><span class="folder-icon">✳</span><span class="folder-heading"><strong>Brand Identity &amp; Logo Design</strong><small>Identity systems and brand applications</small></span><span class="folder-count">Behance</span><span class="folder-chevron">⌄</span></summary><div class="folder-content folder-empty">Selected identity projects will be added as verified case studies. <a href="https://www.behance.net/design_authority">Browse Behance ↗</a></div></details>
--->
-  <!-- hidden until work is added
-<details class="work-folder"><summary class="folder-summary"><span class="folder-icon">▤</span><span class="folder-heading"><strong>Print &amp; Editorial Design</strong><small>Print layouts and production design</small></span><span class="folder-count">Behance</span><span class="folder-chevron">⌄</span></summary><div class="folder-content folder-empty">This folder is ready for verified print projects. <a href="https://www.behance.net/design_authority">Browse Behance ↗</a></div></details>
--->
-  <!-- hidden until work is added
-<details class="work-folder"><summary class="folder-summary"><span class="folder-icon">▧</span><span class="folder-heading"><strong>Digital &amp; Web Design</strong><small>Web layouts and interface concepts</small></span><span class="folder-count">Behance</span><span class="folder-chevron">⌄</span></summary><div class="folder-content folder-empty">This folder is ready for completed digital projects. <a href="https://www.behance.net/design_authority">Browse Behance ↗</a></div></details>
---></div></div></section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Get in Touch</span>
-        <h2 class="section-title">Contact Information</h2>
-        <p class="section-subtitle">Reach out directly for HR &amp; IT roles, graphic design projects, or collaborations.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="card">
-          <h3>Direct Details</h3>
-          <div class="info-list" style="margin-top: 16px;">
-<div class="info-item">
-              <span class="info-label">Email</span>
-              <a class="info-val" href="mailto:k.a.santo.info@gmail.com">k.a.santo.info@gmail.com</a>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Location</span>
-              <span class="info-val">Uttara, Dhaka, Bangladesh</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">WhatsApp</span>
-              <a class="info-val" href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer">Start a WhatsApp Chat ↗</a>
             </div>
           </div>
+
+          <form id="contactForm" class="card">
+            <h3>Send a Message</h3>
+            <div class="form-group" style="margin-top:14px;">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="email" required placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" required placeholder="Write your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+            <p class="form-note">Your message will open in WhatsApp with the details filled in. Review it and press Send. No paid form service is required.</p>
+          </form>
         </div>
-
-        <form id="contactForm" class="card">
-          <h3>Send a Message</h3>
-          <div class="form-group" style="margin-top: 14px;">
-            <label for="senderName">Your Name</label>
-            <input type="text" id="senderName" name="name" required placeholder="Enter your name" />
-          </div>
-          <div class="form-group">
-            <label for="senderEmail">Your Email</label>
-            <input type="email" id="senderEmail" name="email" required placeholder="Enter your email" />
-          </div>
-          <div class="form-group">
-            <label for="senderMessage">Message</label>
-            <textarea id="senderMessage" name="message" rows="4" required placeholder="Write your message..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
-          <p class="form-note">Your message will open in WhatsApp with the details filled in. Review it and press Send. No paid form service is required.</p>
-        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container footer-wrap">
       <span>&copy; 2026 Kawser Ahmed Santo. All rights reserved.</span>
-      <div class="social-row footer-social">
-<a class="social-link" href="https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340" aria-label="LinkedIn" title="LinkedIn"><b>in</b></a>
-<a class="social-link" href="https://www.facebook.com/share/1EL6tGCRsP/" aria-label="Facebook" title="Facebook"><b>f</b></a>
-<a class="social-link" href="https://www.instagram.com/kawser_ahmed_santo/" aria-label="Instagram" title="Instagram"><b>◎</b></a>
-<a class="social-link" href="https://www.behance.net/design_authority" aria-label="Behance" title="Behance"><b>Be</b></a>
-<a class="social-link" href="https://wa.me/8801719785847" aria-label="WhatsApp" title="WhatsApp"><b>◉</b></a></div>
+      <div class="social-row footer-social" aria-label="Footer social links">
+        <a class="social-link" href="https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a class="social-link" href="https://www.facebook.com/share/1EL6tGCRsP/" aria-label="Facebook" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/kawser_ahmed_santo/" aria-label="Instagram" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a class="social-link" href="https://www.behance.net/design_authority" aria-label="Behance" title="Behance">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 10.4H11c1.8 0 3 .9 3 2.5 0 1.1-.6 1.8-1.4 2.1 1 .3 1.9 1.2 1.9 2.8 0 2.1-1.5 3.4-4 3.4H6.5V10.4Zm3.9 4.3c.8 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.3-1.1H8.8v2.2h1.6Zm.2 5c1 0 1.6-.5 1.6-1.4 0-.9-.6-1.4-1.7-1.4H8.8v2.8h1.8Zm6.2-8.3h5.7v1.8h-5.7v-1.8Zm0 3h5.2c-.2-2.1-1.7-3.8-4.1-3.8-2.7 0-4.6 2.1-4.6 5 0 3.1 1.9 5 4.8 5 2.2 0 3.7-1 4.3-2.8h-2.2c-.3.6-.9 1.1-2 .1-1.2 0-2.1-.8-2.2-2.2Z"/></svg>
+        </a>
+        <a class="social-link" href="https://wa.me/8801719785847" aria-label="WhatsApp" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
   <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <button class="modal-close" id="modalClose" aria-label="Close preview">&times;</button>
+      <button class="modal-close" id="modalClose" aria-label="Close preview" type="button">&times;</button>
       <div class="modal-media" id="modalMedia"></div>
       <div class="modal-body">
         <span class="project-cat" id="modalCat"></span>
-        <h3 id="modalTitle" style="margin: 6px 0 10px;"></h3>
-        <p id="modalDesc" style="color: var(--text-muted); font-size: 0.94rem;"></p>
+        <h3 id="modalTitle" style="margin:6px 0 10px;"></h3>
+        <p id="modalDesc" style="color:var(--text-muted);font-size:.94rem;"></p>
       </div>
     </div>
   </div>
 
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
   <script>
     (function () {
       const root = document.documentElement;
-      const themeToggle = document.getElementById("themeToggle");
       const savedTheme = localStorage.getItem("portfolio-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         root.setAttribute("data-theme", savedTheme);
       }
 
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const updateThemeIcon = () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        themeIcon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+          : '<circle cx="12" cy="12" r="5"></circle><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>';
+      };
+      updateThemeIcon();
+
       themeToggle.addEventListener("click", () => {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
         localStorage.setItem("portfolio-theme", next);
+        updateThemeIcon();
       });
 
       const menuToggle = document.getElementById("menuToggle");
       const mainNav = document.getElementById("mainNav");
+      const closeNav = () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      };
       menuToggle.addEventListener("click", () => {
-        mainNav.classList.toggle("open");
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
       });
-
       mainNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => mainNav.classList.remove("open"));
+        link.addEventListener("click", closeNav);
       });
 
-      const filterBtns = document.querySelectorAll(".filter-btn");
-      const projectCards = document.querySelectorAll(".project-card");
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const filter = btn.dataset.filter;
-          projectCards.forEach((card) => {
-            if (filter === "all" || card.dataset.category === filter) {
-              card.classList.remove("hidden");
-            } else {
-              card.classList.add("hidden");
+      const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      const setActiveLink = (id) => {
+        navLinks.forEach((link) => {
+          const active = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      };
+
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActiveLink(entry.target.id);
+          });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0.15 });
+        sections.forEach((section) => navObserver.observe(section));
+      }
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
             }
           });
-        });
-      });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("visible"));
+      }
 
+      const projectCards = document.querySelectorAll(".project-card");
       const modal = document.getElementById("projectModal");
       const modalClose = document.getElementById("modalClose");
       const modalMedia = document.getElementById("modalMedia");
@@ -1377,18 +1112,26 @@
       const modalDesc = document.getElementById("modalDesc");
 
       function openProject(card) {
-        modalCat.textContent = card.dataset.catLabel;
-        modalTitle.textContent = card.dataset.title;
-        modalDesc.textContent = card.dataset.desc;
+        modalCat.textContent = card.dataset.catLabel || "";
+        modalTitle.textContent = card.dataset.title || "";
+        modalDesc.textContent = card.dataset.desc || "";
         modalMedia.replaceChildren();
         const image = document.createElement("img");
         image.src = card.dataset.img;
-        image.alt = card.dataset.title;
+        image.alt = card.dataset.title || "Project preview";
+        image.loading = "eager";
+        image.decoding = "async";
         modalMedia.appendChild(image);
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
         modalClose.focus();
       }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
       projectCards.forEach((card) => {
         card.addEventListener("click", () => openProject(card));
         card.addEventListener("keydown", (event) => {
@@ -1399,13 +1142,16 @@
         });
       });
 
-      function closeModal() { modal.classList.remove("open"); document.body.style.overflow = ""; }
       modalClose.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeModal();
       });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
 
-      document.getElementById("contactForm").addEventListener("submit", (e) => {
+      const contactForm = document.getElementById("contactForm");
+      contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const form = e.currentTarget;
         if (!form.reportValidity()) return;
@@ -1414,6 +1160,16 @@
         const message = document.getElementById("senderMessage").value.trim();
         const text = `Portfolio enquiry\nName: ${name}\nEmail: ${email}\n\nMessage: ${message}`;
         window.location.href = "https://wa.me/8801719785847?text=" + encodeURIComponent(text);
+      });
+
+      const backToTop = document.getElementById("backToTop");
+      const toggleTopButton = () => {
+        backToTop.classList.toggle("show", window.scrollY > 600);
+      };
+      window.addEventListener("scroll", toggleTopButton, { passive: true });
+      toggleTopButton();
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     })();
   </script>
