@@ -117,19 +117,7 @@
       gap: 10px;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
-    }
+    .brand-mark{width:40px;height:40px;border-radius:50%;overflow:hidden;display:inline-flex;border:2px solid var(--accent-electric);box-shadow:var(--shadow-sm)}.brand-mark img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%}
 
     nav ul {
       display: flex;
@@ -837,6 +825,7 @@
       color: var(--text-muted);
     }
 
+    .folder-grid{display:grid;gap:16px}.work-folder{border:1px solid var(--border-color);border-radius:18px;background:var(--bg-card);box-shadow:var(--shadow-sm);overflow:hidden;transition:all var(--transition)}.work-folder:hover{border-color:var(--accent-electric);box-shadow:var(--shadow-md);transform:translateY(-2px)}.folder-summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer}.folder-summary::-webkit-details-marker{display:none}.folder-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:var(--accent-electric);background:var(--accent-glow);font-size:1.4rem}.folder-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.folder-heading strong{font-size:1rem}.folder-heading small{color:var(--text-muted);font-size:.83rem}.folder-count{color:var(--accent-electric);background:var(--accent-glow);border-radius:999px;padding:5px 11px;font-size:.75rem;font-weight:700}.folder-chevron{color:var(--text-muted);font-size:1.5rem;transition:transform var(--transition)}.work-folder[open] .folder-chevron{transform:rotate(180deg)}.folder-content{padding:0 22px 24px}.folder-intro,.folder-empty{color:var(--text-muted);font-size:.9rem}.folder-intro{margin-bottom:18px}.folder-empty a{display:inline-block;margin-left:8px;color:var(--accent-electric);font-weight:700}.preview-hint{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;color:white;background:#07152ddd;font-size:.72rem;opacity:0;transition:all var(--transition)}.project-card:hover .preview-hint,.project-card:focus-visible .preview-hint{opacity:1}.project-thumb img{object-fit:contain;background:#08152b;transition:transform .5s ease}.project-card:hover .project-thumb img{transform:scale(1.035)}.project-card:focus-visible,.folder-summary:focus-visible,.social-link:focus-visible{outline:3px solid var(--accent-electric);outline-offset:3px}.org-link{display:inline-block;transition:all var(--transition)}.org-link:hover{color:var(--accent-royal);transform:translateX(3px);text-decoration:underline}.footer-social .social-link{width:40px;height:40px;border-radius:50%;font-weight:800;display:inline-flex;align-items:center;justify-content:center}.work-folder[open] .folder-icon{background:var(--accent-royal);color:#fff}.modal-content{max-width:920px}.modal-media img{max-height:70vh;width:100%;object-fit:contain}
     /* Responsive */
     @media (max-width: 960px) {
       .hero-grid,
@@ -914,7 +903,7 @@
   <header>
     <div class="container nav-wrap">
       <a href="#home" class="brand">
-        <span class="brand-mark">KS</span>
+        <span class="brand-mark"><img src="assets/portrait.jpg" alt="Santo"></span>
         <span>Kawser Ahmed Santo</span>
       </a>
 
@@ -990,12 +979,7 @@
       <div class="hero-visual">
         <div class="portrait-card">
           <div class="portrait-inner">
-            <img src="assets/portrait.jpg" alt="Kawser Ahmed Santo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="portrait-fallback" style="display:none;">
-              <div class="portrait-initials">KS</div>
-              <strong>Kawser Ahmed Santo</strong>
-              <p>Place your formal portrait at <code>assets/portrait.jpg</code></p>
-            </div>
+            <img src="assets/portrait.jpg" alt="Formal portrait of Kawser Ahmed Santo" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -1027,7 +1011,7 @@
           <div class="info-list">
             <div class="info-item">
               <span class="info-label">Full Name</span>
-              <span class="info-val">Kawser Ahmed Santo</span>
+              <strong class="info-val">Kawser Ahmed Santo</strong>
             </div>
             <div class="info-item">
               <span class="info-label">Location</span>
@@ -1104,7 +1088,7 @@
             <div class="exp-header">
               <div>
                 <h3 class="exp-role">Executive &ndash; HR &amp; IT</h3>
-                <div class="exp-company">The Elite Residence Dhaka</div>
+                <a class="exp-company org-link" href="https://www.eliteresidencedhaka.com/" target="_blank" rel="noopener noreferrer">The Elite Residence Dhaka ↗</a>
               </div>
               <span class="exp-duration">3+ years · Present</span>
             </div>
@@ -1118,7 +1102,7 @@
             <div class="exp-header">
               <div>
                 <h3 class="exp-role">Senior IT</h3>
-                <div class="exp-company">Hotel The NAS Residence</div>
+                <a class="exp-company org-link" href="https://www.hotelthenasresidence.com/" target="_blank" rel="noopener noreferrer">Hotel The NAS Residence ↗</a>
               </div>
               <span class="exp-duration">10 Months</span>
             </div>
@@ -1132,7 +1116,7 @@
             <div class="exp-header">
               <div>
                 <h3 class="exp-role">Graphic Designer</h3>
-                <div class="exp-company">Jago Printers</div>
+                <a class="exp-company org-link" href="https://www.jagoprinters.com/" target="_blank" rel="noopener noreferrer">Jago Printers ↗</a>
               </div>
               <span class="exp-duration">2 years · Present (CV-listed)</span>
             </div>
@@ -1146,7 +1130,7 @@
             <div class="exp-header">
               <div>
                 <h3 class="exp-role">Graphic Designer</h3>
-                <div class="exp-company">Dhaka Media House</div>
+                <a class="exp-company org-link" href="https://www.dhakamediahouse.com/" target="_blank" rel="noopener noreferrer">Dhaka Media House ↗</a>
               </div>
               <span class="exp-duration">01 Year</span>
             </div>
@@ -1160,7 +1144,7 @@
             <div class="exp-header">
               <div>
                 <h3 class="exp-role">Sales Executive</h3>
-                <div class="exp-company">Rongmala.com</div>
+                <a class="exp-company org-link" href="https://www.rongmala.com/" target="_blank" rel="noopener noreferrer">Rongmala.com ↗</a>
               </div>
               <span class="exp-duration">1 year 6 months</span>
             </div>
@@ -1230,7 +1214,7 @@
           <div class="exp-header">
             <div>
               <h3>Diploma in Electronics</h3>
-              <div class="exp-company">Jhenaidah Polytechnic Institute</div>
+              <a class="exp-company org-link" href="https://jhenaidah.polytech.gov.bd/" target="_blank" rel="noopener noreferrer">Jhenaidah Polytechnic Institute ↗</a>
             </div>
             <span class="exp-duration">BTEB</span>
           </div>
@@ -1241,7 +1225,7 @@
           <div class="exp-header">
             <div>
               <h3>Secondary School Certificate (SSC)</h3>
-              <div class="exp-company">Machpara M.L. High School</div>
+              <a class="exp-company org-link" href="https://www.machhparahighschool.edu.bd/" target="_blank" rel="noopener noreferrer">Machpara M.L. High School ↗</a>
             </div>
             <span class="exp-duration">2019</span>
           </div>
@@ -1252,49 +1236,15 @@
   </section>
 
   <!-- Portfolio Gallery -->
-  <section id="portfolio">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Featured Creative Case Study</span>
-        <h2 class="section-title">One Hotel. Two Escapes.</h2>
-        <p class="section-subtitle">A promotional campaign concept for The Elite Residence Dhaka, presenting Day Long and Night Stay experiences through a consistent visual system. Five supplied campaign boards are presented as one cohesive project, not five unrelated client projects.</p>
-        <p style="margin-top:16px;"><a class="btn btn-primary" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">View Design Authority on Behance ↗</a></p>
-      </div>
-
-      <div class="filter-bar" role="group" aria-label="Filter portfolio categories">
-        <button class="filter-btn active" data-filter="all">All Work</button>
-        <button class="filter-btn" data-filter="marketing">Marketing Campaigns</button>
-      </div>
-
-      <div class="portfolio-grid">
-        <article class="project-card" data-category="marketing" data-title="One Hotel. Two Escapes. — Campaign Board 01" data-cat-label="Marketing Campaign" data-img="assets/projects/ERD01.webp" data-desc="Campaign artwork exploring the Day Long and Night Stay offers with paired promotional layouts, hotel imagery and a consistent offer hierarchy.">
-          <div class="project-thumb"><img src="assets/projects/ERD01.webp" alt="The Elite Residence Dhaka One Hotel Two Escapes campaign board 01" loading="lazy" onerror="this.style.display='none';" /><span class="placeholder-note">Campaign Artwork 01</span></div>
-          <div class="project-body"><span class="project-cat">Marketing Campaign</span><h3>One Hotel. Two Escapes. — 01</h3><p>Four creative directions combining offer communication, hospitality imagery and campaign branding.</p></div>
-        </article>
-
-        <article class="project-card" data-category="marketing" data-title="One Hotel. Two Escapes. — Campaign Board 02" data-cat-label="Marketing Campaign" data-img="assets/projects/ERD02.png" data-desc="A set of campaign variations comparing Day Long and Night Stay packages using a unified brand and pricing layout.">
-          <div class="project-thumb"><img src="assets/projects/ERD02.png" alt="The Elite Residence Dhaka One Hotel Two Escapes campaign board 02" loading="lazy" onerror="this.style.display='none';" /><span class="placeholder-note">Campaign Artwork 02</span></div>
-          <div class="project-body"><span class="project-cat">Marketing Campaign</span><h3>One Hotel. Two Escapes. — 02</h3><p>Offer-led social creative variations with clear package comparison and booking prompts.</p></div>
-        </article>
-
-        <article class="project-card" data-category="marketing" data-title="One Hotel. Two Escapes. — Campaign Board 03" data-cat-label="Marketing Campaign" data-img="assets/projects/ERD03.png" data-desc="A visual campaign board balancing hotel photography, offer details and social-first composition.">
-          <div class="project-thumb"><img src="assets/projects/ERD03.png" alt="The Elite Residence Dhaka One Hotel Two Escapes campaign board 03" loading="lazy" onerror="this.style.display='none';" /><span class="placeholder-note">Campaign Artwork 03</span></div>
-          <div class="project-body"><span class="project-cat">Marketing Campaign</span><h3>One Hotel. Two Escapes. — 03</h3><p>Alternative layouts and visual treatments for the same hotel package campaign.</p></div>
-        </article>
-
-        <article class="project-card" data-category="marketing" data-title="One Hotel. Two Escapes. — Campaign Board 04" data-cat-label="Marketing Campaign" data-img="assets/projects/ERD04.png" data-desc="A further set of campaign concepts using day and night imagery to distinguish the two stay experiences.">
-          <div class="project-thumb"><img src="assets/projects/ERD04.png" alt="The Elite Residence Dhaka One Hotel Two Escapes campaign board 04" loading="lazy" onerror="this.style.display='none';" /><span class="placeholder-note">Campaign Artwork 04</span></div>
-          <div class="project-body"><span class="project-cat">Marketing Campaign</span><h3>One Hotel. Two Escapes. — 04</h3><p>Day-versus-night creative directions with consistent campaign messaging.</p></div>
-        </article>
-
-        <article class="project-card" data-category="marketing" data-title="One Hotel. Two Escapes. — Campaign Board 05" data-cat-label="Marketing Campaign" data-img="assets/projects/ERD05.png" data-desc="A final set of campaign variations completing the supplied visual series for The Elite Residence Dhaka.">
-          <div class="project-thumb"><img src="assets/projects/ERD05.png" alt="The Elite Residence Dhaka One Hotel Two Escapes campaign board 05" loading="lazy" onerror="this.style.display='none';" /><span class="placeholder-note">Campaign Artwork 05</span></div>
-          <div class="project-body"><span class="project-cat">Marketing Campaign</span><h3>One Hotel. Two Escapes. — 05</h3><p>Campaign variations that extend the same visual identity across promotional formats.</p></div>
-        </article>
-      </div>
-      <p class="section-subtitle" style="margin-top:18px;">Campaign boards supplied for this portfolio case study. Individual project artwork is shown as provided; no performance results or client testimonials are implied.</p>
-    </div>
-  </section>
+  <section id="portfolio"><div class="container"><div class="section-head"><span class="section-label">Selected Creative Work</span><h2 class="section-title">My Design Portfolio</h2><p class="section-subtitle">Open a project folder to explore selected visual communication, branding and digital design.</p><p style="margin-top:16px"><a class="btn btn-primary" href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Explore More on Behance ↗</a></p></div>
+  <div class="folder-grid"><details class="work-folder" open><summary class="folder-summary"><span class="folder-icon">▣</span><span class="folder-heading"><strong>Social Media &amp; Marketing</strong><small>One Hotel. Two Escapes. · The Elite Residence Dhaka</small></span><span class="folder-count">5 artworks</span><span class="folder-chevron">⌄</span></summary><div class="folder-content"><p class="folder-intro">Day Long and Night Stay promotional campaign. Select an artwork to view its full design.</p><div class="portfolio-grid"><article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 1" data-img="assets/projects/ERD01.webp" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD01.webp" alt="One Hotel Two Escapes artwork 1" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 01</span><h3>One Hotel. Two Escapes.</h3><p>Day Long vs Night Stay campaign.</p></div></article>
+<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 2" data-img="assets/projects/ERD02.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD02.png" alt="One Hotel Two Escapes artwork 2" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 02</span><h3>One Hotel. Two Escapes.</h3><p>Day Long vs Night Stay campaign.</p></div></article>
+<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 3" data-img="assets/projects/ERD03.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD03.png" alt="One Hotel Two Escapes artwork 3" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 03</span><h3>One Hotel. Two Escapes.</h3><p>Day Long vs Night Stay campaign.</p></div></article>
+<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 4" data-img="assets/projects/ERD04.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD04.png" alt="One Hotel Two Escapes artwork 4" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 04</span><h3>One Hotel. Two Escapes.</h3><p>Day Long vs Night Stay campaign.</p></div></article>
+<article class="project-card" tabindex="0" role="button" data-cat-label="Social Media &amp; Marketing" data-title="One Hotel. Two Escapes. — Artwork 5" data-img="assets/projects/ERD05.png" data-desc="Promotional campaign artwork for The Elite Residence Dhaka, showing Day Long and Night Stay package concepts."><div class="project-thumb"><img src="assets/projects/ERD05.png" alt="One Hotel Two Escapes artwork 5" loading="lazy"><span class="preview-hint">Open artwork ↗</span></div><div class="project-body"><span class="project-cat">Campaign artwork 05</span><h3>One Hotel. Two Escapes.</h3><p>Day Long vs Night Stay campaign.</p></div></article></div></div></details>
+  <details class="work-folder"><summary class="folder-summary"><span class="folder-icon">✳</span><span class="folder-heading"><strong>Brand Identity &amp; Logo Design</strong><small>Identity systems and brand applications</small></span><span class="folder-count">Behance</span><span class="folder-chevron">⌄</span></summary><div class="folder-content folder-empty">Selected identity projects will be added as verified case studies. <a href="https://www.behance.net/design_authority">Browse Behance ↗</a></div></details>
+  <details class="work-folder"><summary class="folder-summary"><span class="folder-icon">▤</span><span class="folder-heading"><strong>Print &amp; Editorial Design</strong><small>Print layouts and production design</small></span><span class="folder-count">Behance</span><span class="folder-chevron">⌄</span></summary><div class="folder-content folder-empty">This folder is ready for verified print projects. <a href="https://www.behance.net/design_authority">Browse Behance ↗</a></div></details>
+  <details class="work-folder"><summary class="folder-summary"><span class="folder-icon">▧</span><span class="folder-heading"><strong>Digital &amp; Web Design</strong><small>Web layouts and interface concepts</small></span><span class="folder-count">Behance</span><span class="folder-chevron">⌄</span></summary><div class="folder-content folder-empty">This folder is ready for completed digital projects. <a href="https://www.behance.net/design_authority">Browse Behance ↗</a></div></details></div></div></section>
 
   <!-- Contact Section -->
   <section id="contact" class="section-alt">
@@ -1309,11 +1259,7 @@
         <div class="card">
           <h3>Direct Details</h3>
           <div class="info-list" style="margin-top: 16px;">
-            <div class="info-item">
-              <span class="info-label">Phone</span>
-              <a class="info-val" href="tel:+8801719785847">+880 1719-785847</a>
-            </div>
-            <div class="info-item">
+<div class="info-item">
               <span class="info-label">Email</span>
               <a class="info-val" href="mailto:k.a.santo.info@gmail.com">k.a.santo.info@gmail.com</a>
             </div>
@@ -1323,7 +1269,7 @@
             </div>
             <div class="info-item">
               <span class="info-label">WhatsApp</span>
-              <a class="info-val" href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer" style="color: var(--accent-electric);">Message on WhatsApp</a>
+              <a class="info-val" href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer">Start a WhatsApp Chat ↗</a>
             </div>
           </div>
         </div>
@@ -1343,7 +1289,7 @@
             <textarea id="senderMessage" name="message" rows="4" required placeholder="Write your message..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Open Email Draft</button>
-          <p class="form-note">Note: This static site uses your default email client via <code>mailto:</code> so no backend or paid form service is required. Your message is only sent once you press Send in your email app.</p>
+          <p class="form-note">Your message will open in WhatsApp with the details filled in. Review it and press Send. No paid form service is required.</p>
         </form>
       </div>
     </div>
@@ -1353,13 +1299,12 @@
   <footer>
     <div class="container footer-wrap">
       <span>&copy; 2026 Kawser Ahmed Santo. All rights reserved.</span>
-      <div class="social-row">
-        <a href="https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://www.facebook.com/share/1EL6tGCRsP/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.instagram.com/kawser_ahmed_santo/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.behance.net/design_authority" target="_blank" rel="noopener noreferrer">Behance</a>
-        <a href="https://wa.me/8801719785847" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
+      <div class="social-row footer-social">
+<a class="social-link" href="https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340" aria-label="LinkedIn" title="LinkedIn"><b>in</b></a>
+<a class="social-link" href="https://www.facebook.com/share/1EL6tGCRsP/" aria-label="Facebook" title="Facebook"><b>f</b></a>
+<a class="social-link" href="https://www.instagram.com/kawser_ahmed_santo/" aria-label="Instagram" title="Instagram"><b>◎</b></a>
+<a class="social-link" href="https://www.behance.net/design_authority" aria-label="Behance" title="Behance"><b>Be</b></a>
+<a class="social-link" href="https://wa.me/8801719785847" aria-label="WhatsApp" title="WhatsApp"><b>◉</b></a></div>
     </div>
   </footer>
 
@@ -1442,12 +1387,13 @@
 
       document.getElementById("contactForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        const form = e.currentTarget;
+        if (!form.reportValidity()) return;
         const name = document.getElementById("senderName").value.trim();
         const email = document.getElementById("senderEmail").value.trim();
         const message = document.getElementById("senderMessage").value.trim();
-        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-        window.location.href = `mailto:k.a.santo.info@gmail.com?subject=${subject}&body=${body}`;
+        const text = `Portfolio enquiry\\nName: ${name}\\nEmail: ${email}\\n\\nMessage: ${message}`;
+        window.location.href = "https://wa.me/8801719785847?text=" + encodeURIComponent(text);
       });
     })();
   </script>
