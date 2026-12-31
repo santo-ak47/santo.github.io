@@ -476,6 +476,18 @@
       section{padding:20px 0 !important}
       .card{border:1px solid #cccccc !important;box-shadow:none !important;page-break-inside:avoid}
     }
+    /* v3 */
+    .hero-grid{grid-template-columns:1fr !important;text-align:center}
+    .hero-desc{margin-left:auto;margin-right:auto}
+    .hero-cta,.hero-pills,.hero .social-row{justify-content:center}
+    .about-grid{grid-template-columns:minmax(0,380px) 1fr !important}
+    .about-photo{width:100%;margin:0 auto;position:sticky;top:96px}
+    .about-photo .portrait-inner{width:100%;height:auto;max-width:none;aspect-ratio:4/5;border-radius:20px}
+    .about-photo img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+    .about-text{display:grid;gap:24px}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+    @media (max-width:900px){.about-grid{grid-template-columns:1fr !important}.about-photo{position:static;max-width:420px}}
+    @media print{.about-photo{position:static;max-width:200px}}
   </style>
 </head>
 <body>
@@ -564,14 +576,6 @@
             </a>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="portrait-card">
-            <div class="portrait-inner">
-              <img src="assets/portrait.jpg" alt="Formal portrait of Kawser Ahmed Santo" fetchpriority="high" decoding="async" />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -584,6 +588,12 @@
         </div>
 
         <div class="about-grid">
+          <div class="about-photo portrait-card">
+            <div class="portrait-inner">
+              <img src="assets/portrait.jpg" width="700" height="875" alt="Formal portrait of Kawser Ahmed Santo" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="about-text">
           <div class="card">
             <h3>Professional Profile</h3>
             <p style="margin-bottom:14px;">
@@ -619,6 +629,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -750,6 +761,21 @@
         </div>
 
         <div class="grid-3">
+          <div class="card">
+            <h3>HR &amp; Administration</h3>
+            <p>People and workplace coordination.</p>
+            <div class="tag-group"><span class="tag">Staff Administration</span><span class="tag">HR Documentation</span><span class="tag">Shift Roster Planning</span><span class="tag">Office Notices</span><span class="tag">Hospitality Operations</span></div>
+          </div>
+          <div class="card">
+            <h3>IT &amp; Hotel Systems</h3>
+            <p>Daily systems used in hotel operations.</p>
+            <div class="tag-group"><span class="tag">IT Troubleshooting</span><span class="tag">Software Setup</span><span class="tag">Bookingpack HMS</span><span class="tag">OTA: Booking.com, Expedia</span><span class="tag">WordPress (Elementor)</span><span class="tag">cPanel &amp; Webmail</span></div>
+          </div>
+          <div class="card">
+            <h3>Design</h3>
+            <p>Creative and production work.</p>
+            <div class="tag-group"><span class="tag">Brand Identity</span><span class="tag">Logo Design</span><span class="tag">Print Production</span><span class="tag">Social Media Creatives</span></div>
+          </div>
           <div class="card">
             <h3>Graphic Design Software</h3>
             <p>Tools used for branding, print layouts, and visual communication.</p>
