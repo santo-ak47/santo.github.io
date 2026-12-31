@@ -12,8 +12,33 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://santo-ak47.github.io/santo.github.io/" />
   <meta property="og:image" content="https://santo-ak47.github.io/santo.github.io/assets/portrait.jpg" />
+  <meta property="og:image:alt" content="Portrait of Kawser Ahmed Santo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://santo-ak47.github.io/santo.github.io/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Kawser Ahmed Santo",
+      "jobTitle": "Executive – HR & IT, Graphic Designer",
+      "url": "https://santo-ak47.github.io/santo.github.io/",
+      "image": "https://santo-ak47.github.io/santo.github.io/assets/portrait.jpg",
+      "email": "k.a.santo.info@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Uttara, Dhaka",
+        "addressCountry": "BD"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/kawser-ahmed-santo-b6b360340",
+        "https://www.behance.net/design_authority",
+        "https://www.instagram.com/kawser_ahmed_santo/"
+      ]
+    }
+  </script>
+  <script>document.documentElement.classList.add("js");</script>
 
   <style>
     :root{
@@ -58,6 +83,7 @@
 
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;font-size:16px}
+    section[id]{scroll-margin-top:88px}
     body{
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
       background-color:var(--bg-primary);
@@ -390,10 +416,10 @@
     }
     .modal-body{padding:24px}
 
-    .reveal{
+    .js .reveal{
       opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease
     }
-    .reveal.visible{
+    .js .reveal.visible{
       opacity:1;transform:translateY(0)
     }
     .back-to-top{
@@ -428,7 +454,7 @@
       .grid-3,.portfolio-grid{grid-template-columns:repeat(2,1fr)}
     }
 
-    @media (max-width: 720px){
+    @media (max-width: 900px){
       nav{
         position:fixed;top:72px;left:0;right:0;background:var(--bg-secondary);
         border-bottom:1px solid var(--border-color);padding:20px 24px;display:none
@@ -436,6 +462,7 @@
       nav.open{display:block}
       nav ul{flex-direction:column;align-items:flex-start;gap:16px}
       .menu-toggle{display:inline-flex}
+      .hero-visual{order:0}
       .grid-3,.grid-2,.portfolio-grid{grid-template-columns:1fr}
       .nav-wrap{gap:12px}
       .brand{font-size:1rem}
@@ -971,11 +998,11 @@
             <h3>Send a Message</h3>
             <div class="form-group" style="margin-top:14px;">
               <label for="senderName">Your Name</label>
-              <input type="text" id="senderName" name="name" required placeholder="Enter your name" />
+              <input type="text" id="senderName" name="name" autocomplete="name" required placeholder="Enter your name" />
             </div>
             <div class="form-group">
               <label for="senderEmail">Your Email</label>
-              <input type="email" id="senderEmail" name="email" required placeholder="Enter your email" />
+              <input type="email" id="senderEmail" name="email" autocomplete="email" required placeholder="Enter your email" />
             </div>
             <div class="form-group">
               <label for="senderMessage">Message</label>
@@ -1029,7 +1056,12 @@
   <script>
     (function () {
       const root = document.documentElement;
-      const savedTheme = localStorage.getItem("portfolio-theme");
+      let savedTheme = null;
+      try {
+        savedTheme = window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // Theme preferences are optional when browser storage is unavailable.
+      }
       if (savedTheme === "light" || savedTheme === "dark") {
         root.setAttribute("data-theme", savedTheme);
       }
@@ -1047,7 +1079,11 @@
       themeToggle.addEventListener("click", () => {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
-        localStorage.setItem("portfolio-theme", next);
+        try {
+          window.localStorage.setItem("portfolio-theme", next);
+        } catch {
+          // Keep the selected theme for this page even if it cannot be persisted.
+        }
         updateThemeIcon();
       });
 
@@ -1110,8 +1146,12 @@
       const modalCat = document.getElementById("modalCat");
       const modalTitle = document.getElementById("modalTitle");
       const modalDesc = document.getElementById("modalDesc");
+      let previouslyFocusedElement = null;
+      let previousBodyOverflow = "";
 
       function openProject(card) {
+        previouslyFocusedElement = document.activeElement;
+        previousBodyOverflow = document.body.style.overflow;
         modalCat.textContent = card.dataset.catLabel || "";
         modalTitle.textContent = card.dataset.title || "";
         modalDesc.textContent = card.dataset.desc || "";
@@ -1121,6 +1161,9 @@
         image.alt = card.dataset.title || "Project preview";
         image.loading = "eager";
         image.decoding = "async";
+        image.addEventListener("error", () => {
+          modalMedia.textContent = "This artwork preview is currently unavailable.";
+        }, { once: true });
         modalMedia.appendChild(image);
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
@@ -1129,7 +1172,8 @@
 
       function closeModal() {
         modal.classList.remove("open");
-        document.body.style.overflow = "";
+        document.body.style.overflow = previousBodyOverflow;
+        if (previouslyFocusedElement instanceof HTMLElement) previouslyFocusedElement.focus();
       }
 
       projectCards.forEach((card) => {
@@ -1147,7 +1191,19 @@
         if (e.target === modal) closeModal();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+        if (e.key === "Escape" && mainNav.classList.contains("open")) {
+          closeNav();
+          menuToggle.focus();
+        }
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          closeModal();
+          return;
+        }
+        if (e.key === "Tab") {
+          e.preventDefault();
+          modalClose.focus();
+        }
       });
 
       const contactForm = document.getElementById("contactForm");
