@@ -488,6 +488,45 @@
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
     @media (max-width:900px){.about-grid{grid-template-columns:1fr !important}.about-photo{position:static;max-width:420px}}
     @media print{.about-photo{position:static;max-width:200px}}
+    /* v4 "aurora" theme */
+    [data-theme="dark"]{--bg-primary:#05050a;--bg-secondary:#0b0b14;--bg-card:#11111d;--bg-nav:rgba(5,5,10,.72);--text-primary:#f6f6fb;--text-secondary:#c9c9da;--text-muted:#9a9ab0;--accent-royal:#8b5cf6;--accent-electric:#22d3ee;--accent-glow:rgba(139,92,246,.22);--border-color:rgba(255,255,255,.09)}
+    :root:not([data-theme="dark"]){--accent-royal:#6d28d9;--accent-electric:#0e7490;--accent-glow:rgba(109,40,217,.12)}
+    body{overflow-x:clip}
+    header{backdrop-filter:blur(16px)}
+    nav a.active{color:var(--accent-electric)}
+    .btn-primary{background:linear-gradient(100deg,#7c3aed,#2563eb 55%,#0e7490);background-size:200% 100%;transition:background-position .5s,transform .2s,box-shadow .2s}
+    .btn-primary:hover{background-position:100% 0;box-shadow:0 12px 32px rgba(124,58,237,.45)}
+    #progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:2000;background:linear-gradient(90deg,#8b5cf6,#22d3ee);transform-origin:left;transform:scaleX(0)}
+    .paged main>[data-page]:not(.on){display:none}
+    .hero{min-height:calc(100svh - 72px);display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(35% 35% at 25% 35%,rgba(139,92,246,.35),transparent 70%),radial-gradient(30% 30% at 75% 60%,rgba(34,211,238,.22),transparent 70%);animation:aurora 14s ease-in-out infinite alternate}
+    @keyframes aurora{to{transform:translate3d(6%,-5%,0) scale(1.12)}}
+    .hero h1{font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:-.035em;line-height:1.04}
+    .hero h1 span,.story-title em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+    :root:not([data-theme="dark"]) .hero h1 span,:root:not([data-theme="dark"]) .story-title em{background-image:linear-gradient(90deg,#6d28d9,#0e7490)}
+    .hero .container>*>*{animation:rise .8s both}
+    .hero .container>*>:nth-child(2){animation-delay:.1s}.hero .container>*>:nth-child(3){animation-delay:.2s}.hero .container>*>:nth-child(4){animation-delay:.3s}.hero .container>*>:nth-child(n+5){animation-delay:.4s}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}}
+    .story{padding:96px 0}
+    .story-title{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.03em;line-height:1.1;margin:12px 0 40px}
+    .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tile{background:radial-gradient(420px circle at var(--x,50%) var(--y,-40%),var(--accent-glow),transparent 60%),var(--bg-card);border:1px solid var(--border-color);border-radius:24px;padding:28px;min-height:200px;transition:transform .3s,border-color .3s,opacity .7s,translate .7s}
+    .tile.wide{grid-column:span 2}.tile.wide:last-child{grid-column:1/-1}.tile i{font-style:normal;font-size:2rem}.tile h3{margin:18px 0 8px;font-size:1.35rem}.tile p,.step p{color:var(--text-muted)}
+    .step{position:sticky;top:calc(96px + var(--i)*18px);display:flex;gap:28px;align-items:center;min-height:220px;margin-bottom:28px;padding:36px;border-radius:28px;border:1px solid var(--border-color);background:linear-gradient(140deg,rgba(139,92,246,.16),transparent 60%),var(--bg-card);box-shadow:0 -14px 40px rgba(0,0,0,.25)}
+    .step b{font-size:clamp(2.4rem,8vw,5rem);color:var(--accent-royal)}.step h3{font-size:1.6rem;margin-bottom:6px}
+    .marquee{overflow:hidden;padding:22px 0;border-block:1px solid var(--border-color);-webkit-mask:linear-gradient(90deg,transparent,#000 10% 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+    .track{display:flex;width:max-content;animation:slide 32s linear infinite}.track p{display:flex;gap:14px;padding-right:14px;align-items:center}
+    .track span{white-space:nowrap;padding:8px 18px;border:1px solid var(--border-color);border-radius:99px;color:var(--text-secondary)}
+    .marquee:hover .track{animation-play-state:paused}
+    @keyframes slide{to{transform:translateX(-50%)}}
+    .art{border:0;margin-top:48px}.art img{height:220px;width:auto;border-radius:18px;flex:none}
+    .art-note{text-align:center;color:var(--text-muted);font-size:.85rem}
+    .story-cta{text-align:center;padding:96px 20px 0}.story-cta h2{margin-bottom:28px}
+    .js .pop{opacity:0;translate:0 32px}.js .pop.in{opacity:1;translate:0 0}
+    @media (hover:hover){.tile:hover,.card:hover{border-color:var(--accent-royal);transform:translateY(-6px)}.project-card img{transition:transform .5s}.project-card:hover img{transform:scale(1.06)}}
+    @media (max-width:900px){.bento{grid-template-columns:1fr}.tile.wide,.tile.wide:last-child{grid-column:auto}.tile{min-height:0}.story{padding:64px 0}.step{gap:18px;padding:24px;min-height:190px}.art img{height:150px}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.js .pop{opacity:1;translate:0 0}.marquee{overflow-x:auto}html{scroll-behavior:auto}}
+    @media print{.paged main>[data-page]:not(.on){display:block}#progress,.marquee,.story,.art-note{display:none}}
   </style>
 </head>
 <body>
@@ -501,7 +540,7 @@
       </a>
 
       <nav id="mainNav" aria-label="Primary Navigation">
-        <ul>
+        <ul><li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#expertise">Expertise</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -577,6 +616,22 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <div class="marquee" aria-label="Tools I use"><div class="track"><p><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>Figma (Beginner)</span><span>WordPress</span><span>Elementor</span><span>Bookingpack HMS</span><span>cPanel</span><span>MS Excel</span><span>MS Access</span></p><p aria-hidden="true"><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>Figma (Beginner)</span><span>WordPress</span><span>Elementor</span><span>Bookingpack HMS</span><span>cPanel</span><span>MS Excel</span><span>MS Access</span></p></div></div>
+    <section id="tech" class="story"><div class="container">
+      <span class="section-label">Technology</span>
+      <h2 class="story-title">Systems that keep <em>a hotel running.</em></h2>
+      <div class="bento"><article class="tile wide pop"><i>🖥️</i><h3>Hotel systems</h3><p>Bookingpack HMS and OTA channels such as Booking.com and Expedia.</p></article><article class="tile  pop"><i>🛠️</i><h3>IT support</h3><p>Troubleshooting and software setup for daily office work.</p></article><article class="tile  pop"><i>🌐</i><h3>Web</h3><p>WordPress with Elementor, cPanel and webmail.</p></article><article class="tile  pop"><i>📊</i><h3>Data &amp; documents</h3><p>Excel, Access and Word for records and reports.</p></article><article class="tile wide pop"><i>🤝</i><h3>People + technology</h3><p>HR coordination and IT support in one role, so problems reach a fix faster.</p></article></div>
+    </div></section>
+    <section id="design" class="story"><div class="container">
+      <span class="section-label">Design &amp; UI/UX</span>
+      <h2 class="story-title">Clear first. <em>Then beautiful.</em></h2>
+      <div class="stack"><article class="step" style="--i:0"><b>01</b><div><h3>Understand</h3><p>Who is it for, what should they do, and where will they see it.</p></div></article><article class="step" style="--i:1"><b>02</b><div><h3>Sketch</h3><p>Quick layout options before any colour or effect.</p></div></article><article class="step" style="--i:2"><b>03</b><div><h3>Design</h3><p>Type, spacing, colour and hierarchy that read well on a phone.</p></div></article><article class="step" style="--i:3"><b>04</b><div><h3>Deliver</h3><p>Check on real screens or print size, then export clean files.</p></div></article></div>
+    </div>
+      <div class="marquee art" aria-hidden="true"><div class="track"><p><img src="assets/projects/ERD01.webp" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-logo-cafe.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-print-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-social-food.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-web-travel.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-logo-grocery.jpg" alt="" loading="lazy" decoding="async"></p><p><img src="assets/projects/ERD01.webp" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-logo-cafe.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-print-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-social-food.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-web-travel.jpg" alt="" loading="lazy" decoding="async"><img src="assets/projects/concept-logo-grocery.jpg" alt="" loading="lazy" decoding="async"></p></div></div>
+      <p class="art-note">Campaign artwork and self-initiated concept projects.</p>
+      <div class="story-cta pop"><h2 class="story-title">Let&rsquo;s build something.</h2><a class="btn btn-primary" href="#portfolio">See the work</a> <a class="btn btn-ghost" href="#contact">Contact me</a></div>
     </section>
 
     <section id="about" class="section-alt reveal">
@@ -1255,6 +1310,46 @@
       backToTop.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+    })();
+  </script>
+
+  <div id="progress" aria-hidden="true"></div>
+  <script>
+    (function () {
+      const main = document.getElementById("mainContent");
+      const parts = Array.from(main.children);
+      parts.forEach((el) => el.dataset.page = ["tech","design"].includes(el.id) || el.classList.contains("marquee") ? "home" : el.id);
+      const pages = new Set(parts.map((el) => el.dataset.page));
+      const links = document.querySelectorAll('nav a[href^="#"]');
+      function show(move) {
+        const id = location.hash.slice(1);
+        if (id && !pages.has(id) && move) return;
+        const page = pages.has(id) ? id : "home";
+        parts.forEach((el) => { const on = el.dataset.page === page; el.classList.toggle("on", on); if (on) el.classList.add("visible"); });
+        links.forEach((a) => a.classList.toggle("active", a.hash === "#" + page));
+        if (move) window.scrollTo({ top: 0, behavior: "instant" });
+        progress();
+      }
+      const bar = document.getElementById("progress");
+      function progress() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+      }
+      document.documentElement.classList.add("paged");
+      addEventListener("hashchange", () => show(true));
+      addEventListener("scroll", progress, { passive: true });
+      show(false);
+      if (location.hash) requestAnimationFrame(() => scrollTo({ top: 0, behavior: "instant" }));
+      const pops = document.querySelectorAll(".pop");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+        pops.forEach((el) => io.observe(el));
+      } else pops.forEach((el) => el.classList.add("in"));
+      document.querySelectorAll(".tile").forEach((t) => t.addEventListener("pointermove", (e) => {
+        const r = t.getBoundingClientRect();
+        t.style.setProperty("--x", e.clientX - r.left + "px");
+        t.style.setProperty("--y", e.clientY - r.top + "px");
+      }));
     })();
   </script>
 </body>
